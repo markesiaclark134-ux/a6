@@ -1,0 +1,4 @@
+document.documentElement.classList.add('js');
+const head=document.querySelector('.site-head'),menu=document.querySelector('.menu');if(menu)menu.addEventListener('click',()=>head.classList.toggle('open'));
+const observer=new IntersectionObserver((entries)=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.06});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible')),1400);
+document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('[data-cat]').forEach(c=>c.classList.toggle('hide',btn.dataset.filter!=='All'&&c.dataset.cat!==btn.dataset.filter))}));document.querySelector('[data-filter="All"]')?.classList.add('active');

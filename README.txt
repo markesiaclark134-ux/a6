@@ -1,0 +1,1 @@
+Cozy Sole Journal static editorial website. Upload all files together. index.php is the homepage.
